@@ -104,21 +104,72 @@
     from { opacity: 0; transform: translateY(-40px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .logo-icon { display: inline-block; margin-bottom: 10px; }
-  .logo-icon svg { filter: drop-shadow(0 0 12px rgba(76,175,80,.5)); }
 
-  .header h1 {
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    color: var(--green);
-    letter-spacing: 2px;
-    text-shadow: 0 0 20px rgba(76,175,80,.4);
-    line-height: 1.1;
+  .logo-block {
+    background: #000;
+    border: 2px solid var(--green);
+    border-radius: 18px;
+    padding: 26px 22px 22px;
+    box-shadow: 0 0 30px rgba(76,175,80,.18);
+    max-width: 760px;
+    margin: 0 auto;
   }
-  .header h1 span { color: var(--green-glow); }
+  .logo-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; flex-wrap: nowrap;
+  }
+  .logo-row svg { flex-shrink: 0; }
+  .logo-row svg.side { width: clamp(48px, 11vw, 78px); height: auto; }
+  .logo-be {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.4rem, 9vw, 4.6rem);
+    color: var(--green);
+    letter-spacing: 3px;
+    text-shadow: 0 0 18px rgba(76,175,80,.4);
+    line-height: 1; font-weight: 700;
+  }
+  .logo-be span { color: #fff; }
+  .logo-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.1rem, 4.6vw, 2.1rem);
+    color: #fff; letter-spacing: clamp(2px, .8vw, 5px);
+    margin-top: 8px; font-weight: 700;
+  }
+  .logo-divider {
+    width: 80%; height: 2px; margin: 14px auto 12px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+  }
+  .logo-slogan {
+    font-family: 'Quicksand', sans-serif;
+    font-size: clamp(1rem, 3.2vw, 1.45rem);
+    color: var(--green-light);
+    font-weight: 700; font-style: italic;
+    margin-bottom: 18px;
+  }
+  .logo-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px 18px;
+    text-align: left;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .logo-services li {
+    display: flex; align-items: center; gap: 10px;
+    color: #fff; font-family: 'Quicksand', sans-serif;
+    font-size: clamp(.9rem, 2.6vw, 1.05rem); font-weight: 600;
+    list-style: none;
+  }
+  .logo-services li svg { width: 22px; height: 22px; flex-shrink: 0; }
+
   .header .subtitle {
-    font-size: 1.1rem; color: var(--green-light);
-    margin-top: 6px; font-style: italic; opacity: .85;
+    font-size: 1.05rem; color: var(--green-light);
+    margin-top: 18px; font-style: italic; opacity: .85;
+  }
+
+  @media (max-width: 480px) {
+    .logo-block { padding: 18px 14px 16px; }
+    .logo-row { gap: 8px; }
   }
   .divider {
     width: 120px; height: 2px;
@@ -179,6 +230,32 @@
     color: var(--green); letter-spacing: 3px; text-shadow: 0 0 15px rgba(76,175,80,.3);
   }
   .tagline-text span { color: #fff; }
+
+  /* ── VISITENKARTE / QR ── */
+  .vcard-section { margin: 50px auto 30px; text-align: center; }
+  .vcard-section h2 {
+    font-family: 'Oswald', sans-serif; font-size: 1.6rem;
+    color: var(--green); letter-spacing: 2px; margin-bottom: 6px;
+  }
+  .vcard-section .vcard-sub {
+    color: #888; font-size: .92rem; margin-bottom: 22px;
+  }
+  .vcard {
+    display: inline-flex; flex-direction: column; align-items: center;
+    background: #fff; padding: 18px 18px 14px;
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(76,175,80,.18);
+    border: 2px solid var(--green);
+    max-width: 280px;
+  }
+  .vcard #qrcode { width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; }
+  .vcard #qrcode img, .vcard #qrcode canvas { width: 220px !important; height: 220px !important; display: block; }
+  .vcard-label {
+    margin-top: 10px; font-family: 'Oswald', sans-serif;
+    color: #1a1a1a; letter-spacing: 1.5px; font-size: 1rem;
+  }
+  .vcard-label small { display:block; color:#4CAF50; font-family:'Quicksand',sans-serif; font-size:.78rem; letter-spacing:.5px; margin-top:4px; font-weight:700; }
+  .vcard-hint { color:#666; font-size:.78rem; margin-top:14px; max-width: 320px; margin-left:auto; margin-right:auto; line-height:1.5; }
 
   /* ── CONTACT ── */
   .contact { text-align: center; }
@@ -330,15 +407,60 @@
 <section id="page-home" class="page-section visible">
 
   <header class="header">
-    <div class="logo-icon">
-      <svg width="80" height="64" viewBox="0 0 80 64">
-        <path d="M40 4 L70 28 L64 28 L64 56 L16 56 L16 28 L10 28 Z" fill="none" stroke="#4CAF50" stroke-width="2.5"/>
-        <rect x="32" y="38" width="16" height="18" fill="none" stroke="#4CAF50" stroke-width="2"/>
-        <path d="M8 56 L8 36" stroke="#4CAF50" stroke-width="2"/>
-        <ellipse cx="8" cy="28" rx="7" ry="12" fill="none" stroke="#4CAF50" stroke-width="2"/>
-      </svg>
+    <div class="logo-block">
+      <div class="logo-row">
+        <!-- Haus mit Rasenmäher (links) -->
+        <svg class="side" viewBox="0 0 90 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Haus -->
+          <path d="M30 12 L58 32 L54 32 L54 54 L18 54 L18 32 L14 32 Z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+          <!-- Fenster -->
+          <rect x="34" y="34" width="10" height="10" stroke="#fff" stroke-width="1.8" fill="none"/>
+          <!-- Baum -->
+          <circle cx="8" cy="40" r="7" fill="#4CAF50"/>
+          <line x1="8" y1="47" x2="8" y2="55" stroke="#4CAF50" stroke-width="2"/>
+          <!-- Boden -->
+          <line x1="0" y1="56" x2="90" y2="56" stroke="#4CAF50" stroke-width="2"/>
+          <!-- Rasenmäher -->
+          <rect x="60" y="44" width="14" height="9" rx="1.5" fill="#fff"/>
+          <line x1="74" y1="46" x2="82" y2="40" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="63" cy="55" r="2.5" fill="#fff"/>
+          <circle cx="71" cy="55" r="2.5" fill="#fff"/>
+          <!-- Gras vor Mäher -->
+          <path d="M50 56 l2 -5 M54 56 l1 -4 M57 56 l2 -4" stroke="#4CAF50" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+
+        <div class="logo-be">B<span>&amp;</span>E</div>
+
+        <!-- Werkzeuge (rechts) -->
+        <svg class="side" viewBox="0 0 80 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Schraubenzieher -->
+          <g transform="rotate(35 40 35)">
+            <rect x="36" y="6" width="8" height="22" fill="#4CAF50"/>
+            <rect x="37" y="28" width="6" height="34" fill="#bbb"/>
+            <polygon points="36,62 44,62 40,68" fill="#bbb"/>
+          </g>
+          <!-- Schraubenschlüssel -->
+          <g transform="rotate(-30 40 35)">
+            <rect x="37" y="20" width="6" height="36" fill="#4CAF50"/>
+            <path d="M32 8 a8 8 0 0 1 16 0 v6 h-5 v-3 h-6 v3 h-5 z" fill="#bbb"/>
+            <path d="M33 56 a7 7 0 0 0 14 0" stroke="#bbb" stroke-width="3" fill="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="logo-name">HAUSMEISTERSERVICE</div>
+      <div class="logo-divider"></div>
+      <div class="logo-slogan">Haus &amp; Garten in besten Händen!</div>
+
+      <ul class="logo-services">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><path d="M12 22V8"/><path d="M5 12c0-4 3-7 7-7s7 3 7 7"/></svg>Gartenpflege</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>Heckenschnitt</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20"/><path d="M6 6l12 12M18 6L6 18"/></svg>Winterdienst</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94L6.73 20.15a2.1 2.1 0 01-3-3l6.79-6.79a6 6 0 017.94-7.94l-3.76 3.88z"/></svg>Reparaturen</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Entrümpelung</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M2 12h20"/><path d="M12 6v12"/></svg>Raumgestaltung</li>
+      </ul>
     </div>
-    <h1>B<span>&amp;</span>E<br>Hausmeisterservice</h1>
     <div class="subtitle">Tübingen &amp; Umgebung</div>
     <div class="divider"></div>
   </header>
@@ -357,27 +479,51 @@
       </div>
     </div>
 
-    <div class="service-card" data-service="cleaning">
+    <div class="service-card" data-service="hedge">
       <div class="card-top">
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="14"/><path d="M8 14l4 8 4-8"/><path d="M6 14h12"/></svg></div>
-        <div class="card-title">Kehrwoche</div>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
+        <div class="card-title">Heckenschnitt</div>
         <div class="hint">▶ Hover / Tap</div>
       </div>
       <div class="expand-wrapper">
         <div class="stage"><canvas></canvas></div>
-        <div class="service-desc"><p><strong>Zuverlässige Kehrwoche — wir übernehmen für Sie.</strong> Treppenhaus fegen, Gehwege kehren, Gemeinschaftsflächen sauber halten: Wir erledigen die Kehrwoche termingerecht und gründlich, damit Sie sich um nichts kümmern müssen. Regelmäßig oder nach Bedarf — immer ordentlich und zuverlässig.</p></div>
+        <div class="service-desc"><p><strong>Fachgerechter Heckenschnitt für ein gepflegtes Erscheinungsbild.</strong> Wir schneiden Hecken und Sträucher präzise in Form — egal ob jährlicher Pflegeschnitt, Formschnitt oder kräftiger Rückschnitt. Anschließend entsorgen wir den Grünschnitt fachgerecht, damit Ihr Garten sauber und ordentlich zurückbleibt.</p></div>
+      </div>
+    </div>
+
+    <div class="service-card" data-service="winter">
+      <div class="card-top">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20"/><path d="M6 6l12 12M18 6L6 18"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <div class="card-title">Winterdienst</div>
+        <div class="hint">▶ Hover / Tap</div>
+      </div>
+      <div class="expand-wrapper">
+        <div class="stage"><canvas></canvas></div>
+        <div class="service-desc"><p><strong>Zuverlässiger Winterdienst für sichere Wege.</strong> Bei Schnee und Eis sind wir frühmorgens für Sie im Einsatz: Wir räumen Gehwege, Zufahrten und Parkflächen und streuen fachgerecht mit Salz oder Granulat. So sorgen wir dafür, dass Ihre Wege sicher begehbar und befahrbar bleiben — zuverlässig und termingerecht.</p></div>
       </div>
     </div>
 
     <div class="service-card" data-service="repair">
       <div class="card-top">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94L6.73 20.15a2.1 2.1 0 01-3-3l6.79-6.79a6 6 0 017.94-7.94l-3.76 3.88z"/></svg></div>
-        <div class="card-title">Kleinreparaturen</div>
+        <div class="card-title">Reparaturen</div>
         <div class="hint">▶ Hover / Tap</div>
       </div>
       <div class="expand-wrapper">
         <div class="stage"><canvas></canvas></div>
         <div class="service-desc"><p><strong>Schnelle Hilfe bei kleinen und großen Reparaturen.</strong> Von der Montage und dem Austausch defekter Lampen über die Instandsetzung von Haushaltsgeräten bis hin zur Behebung von Gebäudeschäden wie klemmenden Türen, tropfenden Armaturen oder beschädigten Wänden — wir kümmern uns zuverlässig und fachgerecht darum.</p></div>
+      </div>
+    </div>
+
+    <div class="service-card" data-service="disposal">
+      <div class="card-top">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></div>
+        <div class="card-title">Entrümpelung</div>
+        <div class="hint">▶ Hover / Tap</div>
+      </div>
+      <div class="expand-wrapper">
+        <div class="stage"><canvas></canvas></div>
+        <div class="service-desc"><p><strong>Schnelle und saubere Entrümpelung — ohne Stress für Sie.</strong> Ob Keller, Dachboden, Garage, Wohnung oder ganzes Haus: Wir räumen alles zuverlässig aus, sortieren fachgerecht und entsorgen ordnungsgemäß. Auf Wunsch besenrein übergeben — termingerecht, fair und diskret.</p></div>
       </div>
     </div>
 
@@ -407,6 +553,17 @@
       0163 16 89897
     </a>
     <p class="contact-sub">Jetzt anrufen oder <strong>WhatsApp</strong> schreiben!</p>
+  </div>
+
+  <!-- ═══ DIGITALE VISITENKARTE / QR ═══ -->
+  <div class="vcard-section">
+    <h2>Digitale Visitenkarte</h2>
+    <p class="vcard-sub">QR‑Code mit der Smartphone‑Kamera scannen und direkt als Kontakt speichern.</p>
+    <div class="vcard">
+      <div id="qrcode" aria-label="QR-Code Visitenkarte Bedzet Osmani"></div>
+      <div class="vcard-label">Bedzet Osmani<small>HAUSMEISTERSERVICE B&amp;E</small></div>
+    </div>
+    <p class="vcard-hint">Funktioniert mit iPhone (Kamera‑App) und Android. Beim Scannen wird der Kontakt mit Telefonnummer, E‑Mail und Adresse vorgeschlagen.</p>
   </div>
 
   <div class="footer">© 2026 B&amp;E Hausmeisterservice – Tübingen &amp; Umgebung</div>
@@ -633,42 +790,96 @@ scenes.garden=function(cv,t){
   }
 };
 
-scenes.cleaning=function(cv,t){
+scenes.hedge=function(cv,t){
   const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
-  const g=H-20;
-  // Outdoor sidewalk background
-  const sky=ctx.createLinearGradient(0,0,0,g);sky.addColorStop(0,'#1a2030');sky.addColorStop(1,'#252535');ctx.fillStyle=sky;ctx.fillRect(0,0,W,g);
-  // Sidewalk
-  ctx.fillStyle='#2a2a3a';ctx.fillRect(0,g,W,20);
-  ctx.strokeStyle='#333348';ctx.lineWidth=1;for(let i=0;i<W;i+=50){ctx.beginPath();ctx.moveTo(i,g);ctx.lineTo(i,H);ctx.stroke();}
-  // Curb line
-  ctx.strokeStyle='#444';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,g);ctx.lineTo(W,g);ctx.stroke();
-  // Swept clean area
-  const sweepX=W*.15+((t*22)%(W*.6));
-  ctx.fillStyle='rgba(76,175,80,0.04)';ctx.fillRect(0,g-2,sweepX,4);
-  // Leaves and dirt particles ahead of broom
-  for(let i=0;i<12;i++){
-    const lx=sweepX+20+i*18+Math.sin(t*2+i)*8;
-    if(lx<W*.85){
-      const ly=g-3+Math.sin(t*3+i*2)*3;
-      ctx.fillStyle=i%3===0?'#8D6E63':i%3===1?'#A1887F':'#6D4C41';
-      ctx.beginPath();ctx.ellipse(lx,ly,4+i%3,2+i%2,Math.sin(t+i)*.5,0,Math.PI*2);ctx.fill();
-    }
+  const g=H-20;ctx.fillStyle='#0f1a0f';ctx.fillRect(0,0,W,g);ctx.fillStyle='#1a1a2a';ctx.fillRect(0,g,W,20);
+  // Hedge body (long row)
+  const hedgeX=W*.3,hedgeW=W*.6,hedgeH=70,hedgeY=g-hedgeH;
+  // trim progress (animates)
+  const cut=(t*.25)%1.4;
+  // base hedge background (uncut)
+  ctx.fillStyle='#1f3a1f';
+  for(let x=hedgeX;x<hedgeX+hedgeW;x+=8){
+    const bumpy=Math.sin(x*.3+t*.5)*5+8;
+    ctx.beginPath();ctx.arc(x,hedgeY+bumpy*0.6,12,0,Math.PI*2);ctx.fill();
   }
-  // Small dust cloud near broom
-  for(let i=0;i<5;i++){const dx=sweepX+8+Math.sin(t*5+i*1.3)*10,dy=g-6-i*4-Math.sin(t*4+i)*3;
-    ctx.fillStyle=`rgba(180,170,160,${.12-i*.02})`;ctx.beginPath();ctx.arc(dx,dy,3+i,0,Math.PI*2);ctx.fill();}
-  // Stickman sweeping
-  const m=new StickMan(ctx,sweepX,g,1.1);const sw=Math.sin(t*5)*.2;
-  m.draw({rightArm:-.8+sw,leftArm:-.5-sw,leftLeg:sw*.6,rightLeg:-sw*.6,bodyTilt:.2,
+  // trimmed top (clean line)
+  const trimX=Math.min(hedgeX+hedgeW*cut,hedgeX+hedgeW);
+  ctx.fillStyle='#2E7D32';ctx.fillRect(hedgeX,hedgeY+4,trimX-hedgeX,hedgeH-4);
+  ctx.fillStyle='#388E3C';ctx.fillRect(hedgeX,hedgeY+4,trimX-hedgeX,8);
+  // falling clippings
+  for(let i=0;i<8;i++){
+    const cx=trimX-15+Math.sin(t*3+i)*8;
+    const cy=hedgeY+10+((t*40+i*30)%80);
+    ctx.fillStyle=`rgba(76,175,80,${.6-cy/H*.4})`;
+    ctx.beginPath();ctx.ellipse(cx,cy,3,1.5,Math.sin(t+i),0,Math.PI*2);ctx.fill();
+  }
+  // ground clippings pile
+  ctx.fillStyle='rgba(46,125,50,0.35)';
+  for(let i=0;i<10;i++){const px=hedgeX+10+i*15+Math.sin(i)*5;ctx.beginPath();ctx.arc(px,g-2,3+Math.random()*2,0,Math.PI*2);ctx.fill();}
+  // Stickman with hedge trimmer
+  const mx=trimX+30,sw=Math.sin(t*8)*.15;
+  const m=new StickMan(ctx,mx,g,1.05);
+  m.draw({rightArm:-1.2+sw,leftArm:-1.0-sw,leftLeg:.08,rightLeg:-.08,bodyTilt:.1,
     toolRight:(c,hx,hy,s)=>{
-      // Broom handle
-      c.strokeStyle='#8D6E63';c.lineWidth=2.5;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx+22*s,hy+30*s);c.stroke();
-      // Broom head
-      c.fillStyle='#A1887F';c.beginPath();c.moveTo(hx+18*s,hy+28*s);c.lineTo(hx+30*s,hy+28*s);c.lineTo(hx+28*s,hy+36*s);c.lineTo(hx+16*s,hy+36*s);c.closePath();c.fill();
-      // Bristles
-      c.strokeStyle='#795548';c.lineWidth=1;for(let i=0;i<6;i++){c.beginPath();c.moveTo(hx+(18+i*2)*s,hy+36*s);c.lineTo(hx+(17+i*2)*s,hy+42*s);c.stroke();}
+      // Trimmer body
+      c.fillStyle='#FF9800';c.fillRect(hx-2*s,hy-4*s,12*s,8*s);
+      // Blade
+      c.fillStyle='#cfd8dc';c.fillRect(hx-26*s,hy-1*s,26*s,3*s);
+      // Teeth
+      c.fillStyle='#90A4AE';for(let i=0;i<8;i++){c.fillRect(hx-(4+i*3)*s,hy-3*s,1.5*s,2*s);}
+      // Spark/cut effect
+      if(Math.sin(t*15)>.5){c.fillStyle='rgba(255,235,59,0.7)';c.beginPath();c.arc(hx-26*s,hy,3,0,Math.PI*2);c.fill();}
     }});
+};
+
+scenes.winter=function(cv,t){
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const g=H-22;const sk=ctx.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#1a2030');sk.addColorStop(1,'#2a3040');ctx.fillStyle=sk;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,0.55)';for(let i=0;i<50;i++){const sx=(i*37+t*20)%W,sy=(i*53+t*(28+i%10))%H,sr=1+i%3;ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle='#dde8f0';ctx.beginPath();ctx.moveTo(0,g);for(let i=0;i<=W;i+=18)ctx.lineTo(i,g-Math.sin(i*.05)*4-2);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#c8d8e4';ctx.beginPath();ctx.ellipse(W*.12,g,35,12,0,0,Math.PI,true);ctx.fill();ctx.beginPath();ctx.ellipse(W*.88,g,30,10,0,0,Math.PI,true);ctx.fill();
+  const wX=W*.22+((t*18)%(W*.55));
+  ctx.fillStyle='#556070';ctx.fillRect(W*.18,g-2,wX-W*.18,5);
+  ctx.fillStyle='#e8f0f8';ctx.beginPath();ctx.ellipse(wX+18,g-2,14,9,0,0,Math.PI,true);ctx.fill();
+  for(let i=0;i<7;i++){const px=wX+14+Math.random()*18,py=g-5-Math.sin(t*4+i)*14-i*3;ctx.fillStyle=`rgba(255,255,255,${.25+Math.random()*.3})`;ctx.beginPath();ctx.arc(px,py,2+Math.random()*2,0,Math.PI*2);ctx.fill();}
+  const m=new StickMan(ctx,wX,g,1.1);m.col='#dde8f0';const pu=Math.sin(t*4);
+  m.draw({hat:true,rightArm:-.7+pu*.12,leftArm:-.4,leftLeg:pu*.18,rightLeg:-pu*.18,bodyTilt:.35,
+    toolRight:(c,hx,hy,s)=>{c.strokeStyle='#8D6E63';c.lineWidth=3;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx+18*s,hy+22*s);c.stroke();c.fillStyle='#90A4AE';c.beginPath();c.moveTo(hx+14*s,hy+18*s);c.lineTo(hx+26*s,hy+15*s);c.lineTo(hx+28*s,hy+25*s);c.lineTo(hx+16*s,hy+27*s);c.closePath();c.fill();}});
+};
+
+scenes.disposal=function(cv,t){
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const g=H-20;ctx.fillStyle='#151520';ctx.fillRect(0,0,W,g);ctx.fillStyle='#1a1a2a';ctx.fillRect(0,g,W,20);
+  // Truck
+  const tX=W*.7;
+  ctx.fillStyle='#37474F';ctx.fillRect(tX,g-50,80,50);
+  ctx.fillStyle='#546E7A';ctx.fillRect(tX-30,g-35,30,35);
+  ctx.fillStyle='#90CAF9';ctx.fillRect(tX-26,g-32,22,15);
+  ctx.fillStyle='#212121';ctx.beginPath();ctx.arc(tX-15,g,7,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(tX+20,g,7,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(tX+60,g,7,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#455A64';ctx.fillRect(tX,g-52,80,4);
+  // Junk pile shrinking as items get loaded
+  const ph=(t*.4)%6;
+  const itemsLeft=Math.max(0,4-Math.floor(ph));
+  const pileX=W*.15;
+  const colors=['#8D6E63','#5D4037','#A1887F','#6D4C41'];
+  for(let i=0;i<itemsLeft;i++){
+    ctx.fillStyle=colors[i%4];
+    ctx.fillRect(pileX+i*22,g-15-(i%2)*8,20,15+(i%2)*8);
+  }
+  // Carrying box
+  const carryProg=ph%1;
+  const cx=pileX+50+(tX-pileX-60)*carryProg;
+  if(itemsLeft>0||carryProg<1){
+    const boxY=g-50-Math.sin(carryProg*Math.PI)*8;
+    ctx.fillStyle='#795548';ctx.fillRect(cx,boxY,22,18);
+    ctx.strokeStyle='#3E2723';ctx.lineWidth=1;ctx.strokeRect(cx,boxY,22,18);
+    ctx.beginPath();ctx.moveTo(cx,boxY+9);ctx.lineTo(cx+22,boxY+9);ctx.stroke();
+  }
+  // Stickman walking
+  const sX=cx-12,sw=Math.sin(t*6)*.2;
+  const m=new StickMan(ctx,sX,g,1.05);
+  m.draw({rightArm:-1.6,leftArm:-1.6,leftLeg:sw*.6,rightLeg:-sw*.6,bodyTilt:.18});
 };
 
 scenes.repair=function(cv,t){
@@ -741,6 +952,40 @@ document.querySelectorAll('.service-card').forEach(card=>{
 });
 
 window.addEventListener('resize',()=>{document.querySelectorAll('.service-card.active').forEach(card=>{const st=card.querySelector('.stage'),cv=card.querySelector('.stage canvas');if(st&&cv){cv.width=st.clientWidth;cv.height=st.clientHeight;}});});
+</script>
+
+<!-- ═══ vCard QR Code ═══ -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+  // vCard 3.0 für Bedzet Osmani – ohne Webseiten-URL (kommt später)
+  const vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Osmani;Bedzet;;;',
+    'FN:Bedzet Osmani',
+    'ORG:B&E Hausmeisterservice',
+    'TITLE:Hausmeisterservice',
+    'TEL;TYPE=CELL,VOICE:+491631689897',
+    'EMAIL;TYPE=INTERNET:osmani.hausmeisterservice@gmail.com',
+    'ADR;TYPE=WORK:;;Hohenberger Tor Weg 3;Tübingen;;72076;Deutschland',
+    'END:VCARD'
+  ].join('\n');
+
+  function initQR(){
+    const el = document.getElementById('qrcode');
+    if(!el || !window.QRCode) return;
+    el.innerHTML = '';
+    new QRCode(el, {
+      text: vcard,
+      width: 220,
+      height: 220,
+      colorDark: '#0a0a0a',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initQR);
+  else initQR();
 </script>
 </body>
 </html>
