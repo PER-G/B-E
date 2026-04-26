@@ -248,8 +248,7 @@
     border: 2px solid var(--green);
     max-width: 280px;
   }
-  .vcard #qrcode { width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; }
-  .vcard #qrcode img, .vcard #qrcode canvas { width: 220px !important; height: 220px !important; display: block; }
+  .vcard #qrcode { width: 220px; height: 220px; display: block; }
   .vcard-label {
     margin-top: 10px; font-family: 'Oswald', sans-serif;
     color: #1a1a1a; letter-spacing: 1.5px; font-size: 1rem;
@@ -560,7 +559,7 @@
     <h2>Digitale Visitenkarte</h2>
     <p class="vcard-sub">QR‑Code mit der Smartphone‑Kamera scannen und direkt als Kontakt speichern.</p>
     <div class="vcard">
-      <div id="qrcode" aria-label="QR-Code Visitenkarte Bedzet Osmani"></div>
+      <img id="qrcode" src="qrcode.svg" alt="QR-Code Visitenkarte Bedzet Osmani" width="220" height="220">
       <div class="vcard-label">Bedzet Osmani<small>HAUSMEISTERSERVICE B&amp;E</small></div>
     </div>
     <p class="vcard-hint">Funktioniert mit iPhone (Kamera‑App) und Android. Beim Scannen wird der Kontakt mit Telefonnummer, E‑Mail und Adresse vorgeschlagen.</p>
@@ -954,38 +953,5 @@ document.querySelectorAll('.service-card').forEach(card=>{
 window.addEventListener('resize',()=>{document.querySelectorAll('.service-card.active').forEach(card=>{const st=card.querySelector('.stage'),cv=card.querySelector('.stage canvas');if(st&&cv){cv.width=st.clientWidth;cv.height=st.clientHeight;}});});
 </script>
 
-<!-- ═══ vCard QR Code ═══ -->
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script>
-  // vCard 3.0 für Bedzet Osmani – ohne Webseiten-URL (kommt später)
-  const vcard = [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    'N:Osmani;Bedzet;;;',
-    'FN:Bedzet Osmani',
-    'ORG:B&E Hausmeisterservice',
-    'TITLE:Hausmeisterservice',
-    'TEL;TYPE=CELL,VOICE:+491631689897',
-    'EMAIL;TYPE=INTERNET:osmani.hausmeisterservice@gmail.com',
-    'ADR;TYPE=WORK:;;Hohenberger Tor Weg 3;Tübingen;;72076;Deutschland',
-    'END:VCARD'
-  ].join('\n');
-
-  function initQR(){
-    const el = document.getElementById('qrcode');
-    if(!el || !window.QRCode) return;
-    el.innerHTML = '';
-    new QRCode(el, {
-      text: vcard,
-      width: 220,
-      height: 220,
-      colorDark: '#0a0a0a',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.M
-    });
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initQR);
-  else initQR();
-</script>
 </body>
 </html>
